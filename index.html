@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LocalGuideConnect</title>
+<style>
+    body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f9f9f9; color:#333; }
+    header, footer { background:#0275d8; color:#fff; padding:1em; text-align:center; }
+    nav { text-align:center; margin:1em 0; }
+    nav a { margin:0 1em; text-decoration:none; color:#fff; font-weight:bold; cursor:pointer; }
+    main { padding:2em; max-width:1000px; margin:auto; }
+    h1, h2, h3 { color:#0275d8; }
+    .guide-list { list-style:none; padding:0; }
+    .guide-list li { margin:1em 0; padding:1em; background:#fff; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+    img { max-width:150px; border-radius:50%; display:block; margin-bottom:0.5em; }
+    form { display:flex; flex-direction:column; max-width:400px; margin:auto; }
+    input, button, textarea, select { margin:0.5em 0; padding:0.5em; border-radius:4px; border:1px solid #ccc; }
+    button { background:#0275d8; color:white; border:none; cursor:pointer; }
+    button:hover { background:#025aa5; }
+    .gig-section { display:none; margin-top:1em; padding:1em; border:1px solid #ccc; background:#e7f1ff; border-radius:4px; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>LocalGuideConnect</h1>
+    <p>Connect with local guides and explore your city like a local!</p>
+</header>
+
+<nav>
+    <a onclick="showSection('home')">Home</a>
+    <a onclick="showSection('guides')">Find Guides</a>
+    <a onclick="showSection('signup')">Sign Up</a>
+    <a onclick="showSection('login')">Guide Login</a>
+</nav>
+
+<main>
+<!-- Home -->
+<section id="home-section">
+    <h2>Welcome!</h2>
+    <p>Discover local guides who can show you the hidden gems of your city—restaurants, bike trails, historic sites, and more.</p>
+</section>
+
+<!-- Guides List -->
+<section id="guides-section">
+    <h2>Our Guides</h2>
+    <ul class="guide-list" id="guideList">
+        <!-- Sample guides -->
+        <li id="guide1">
+            <img src="https://via.placeholder.com/150" alt="Samantha Lee">
+            <h3>Samantha Lee</h3>
+            <p><strong>Expertise:</strong> Local restaurants, wine tours</p>
+            <p><strong>Rate:</strong> $50/hour</p>
+            <p><strong>Bio:</strong> Food enthusiast and chef, loves showing hidden culinary gems.</p>
+        </li>
+        <li id="guide2">
+            <img src="https://via.placeholder.com/150" alt="Carlos Ruiz">
+            <h3>Carlos Ruiz</h3>
+            <p><strong>Expertise:</strong> City history, walking tours</p>
+            <p><strong>Rate:</strong> $40/hour</p>
+            <p><strong>Bio:</strong> Historian and storyteller, passionate about sharing the city’s past.</p>
+        </li>
+        <li id="guide3">
+            <img src="https://via.placeholder.com/150" alt="Mia Patel">
+            <h3>Mia Patel</h3>
+            <p><strong>Expertise:</strong> Bike trails, outdoor adventures</p>
+            <p><strong>Rate:</strong> $45/hour</p>
+            <p><strong>Bio:</strong> Avid cyclist and adventurer, loves showing scenic trails.</p>
+        </li>
+    </ul>
+</section>
+
+<!-- User Signup -->
+<section id="signup-section" class="gig-section">
+    <h2>Sign Up for Updates</h2>
+    <form id="signupForm">
+        <label for="userName">Name:</label>
+        <input type="text" id="userName" required>
+        <label for="userEmail">Email:</label>
+        <input type="email" id="userEmail" required>
+        <label for="interests">Your Interests:</label>
+        <textarea id="interests" rows="3" placeholder="Food, History, Cycling, etc."></textarea>
+        <button type="submit">Sign Up</button>
+    </form>
+    <p id="signupMessage"></p>
+</section>
+
+<!-- Guide Login -->
+<section id="login-section" class="gig-section">
+    <h2>Guide Login (Mock)</h2>
+    <form id="loginForm">
+        <label for="guideName">Guide Name:</label>
+        <input type="text" id="guideName" required>
+        <label for="password">Password:</label>
+        <input type="password" id="password" required>
+        <button type="submit">Login</button>
+    </form>
+    <p id="loginMessage"></p>
+
+    <!-- Guide Gig Editor -->
+    <div id="gigEditor" class="gig-section">
+        <h3>Edit Your Gig</h3>
+        <form id="gigForm">
+            <label for="gigPhoto">Photo URL:</label>
+            <input type="text" id="gigPhoto">
+            <label for="gigBio">Bio:</label>
+            <textarea id="gigBio" rows="3"></textarea>
+            <label for="gigExpertise">Expertise:</label>
+            <input type="text" id="gigExpertise" placeholder="Restaurants, History, etc.">
+            <label for="gigRate">Rate ($/hour):</label>
+            <input type="number" id="gigRate" min="0">
+            <button type="submit">Save Gig</button>
+        </form>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>&copy; 2025 LocalGuideConnect</p>
+</footer>
+
+<script>
+    // Section navigation
+    function showSection(section){
+        document.getElementById('home-section').style.display = section==='home'?'block':'none';
+        document.getElementById('guides-section').style.display = section==='guides'?'block':'none';
+        document.getElementById('signup-section').style.display = section==='signup'?'block':'none';
+        document.getElementById('login-section').style.display = section==='login'?'block':'none';
+        document.getElementById('gigEditor').style.display='none';
+    }
+
+    // Mock guide login credentials
+    const guides = {
+        "Samantha Lee":"food123",
+        "Carlos Ruiz":"history456",
+        "Mia Patel":"bike789"
+    };
+
+    // Guide login
+    document.getElementById('loginForm').addEventListener('submit',function(e){
+        e.preventDefault();
+        const name=document.getElementById('guideName').value.trim();
+        const pw=document.getElementById('password').value.trim();
+        const loginMsg=document.getElementById('loginMessage');
+
+        if(guides[name] && guides[name]===pw){
+            loginMsg.textContent=`Welcome, ${name}! Edit your gig below.`;
+            document.getElementById('gigEditor').style.display='block';
+        } else {
+            loginMsg.textContent='Invalid credentials. Try again.';
+        }
+        this.reset();
+    });
+
+    // Guide gig save (mock)
+    document.getElementById('gigForm').addEventListener('submit',function(e){
+        e.preventDefault();
+        alert('Gig updated (mock). In a full version, this would update your profile.');
+        this.reset();
+    });
+
+    // User signup
+    document.getElementById('signupForm').addEventListener('submit',function(e){
+        e.preventDefault();
+        const name=document.getElementById('userName').value;
+        const email=document.getElementById('userEmail').value;
+        const interests=document.getElementById('interests').value;
+        document.getElementById('signupMessage').textContent=`Thanks, ${name}! We'll send updates about your interests: ${interests}.`;
+        this.reset();
+    });
+
+    // Show home by default
+    showSection('home');
+</script>
+
+</body>
+</html>
